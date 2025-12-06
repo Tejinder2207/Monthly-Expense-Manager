@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly Expense Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        .expense-form {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .expense-form div {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #34495e;
+        }
+
+        input, select {
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #bdc3c7;
+            width: 150px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            align-self: flex-end;
+            height: 40px;
+        }
+
+        button:hover {
+            background-color: #2ecc71;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #2980b9;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #ecf0f1;
+        }
+
+        .delete-btn {
+            background-color: #c0392b;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background-color: #e74c3c;
+        }
+
+        tfoot td {
+            font-weight: bold;
+            background-color: #bdc3c7;
+        }
+    </style>
+</head>
+<body>
+    <h1>Monthly Expense Tracker</h1>
+
+    <div class="expense-form">
+        <div>
+            <label for="category">Category:</label>
+            <select id="category">
+                <option>College Fee</option>
+                <option>Food</option>
+                <option>Transport</option>
+                <option>Shopping</option>
+                <option>Entertainment</option>
+            </select>
+        </div>
+        <div>
+            <label for="amount">Amount:</label>
+            <input type="number" id="amount" placeholder="0">
+        </div>
+        <div>
+            <label for="date">Date:</label>
+            <input type="date" id="date">
+        </div>
+        <div>
+            <label>&nbsp;</label>
+            <button id="addBtn">Add</button>
+        </div>
+    </div>
+
+    <table id="expenseTable">
+        <thead>
+            <tr>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Expenses will appear here -->
+        </tbody>
+        <tfoot>
+            <tr>
+                <td>Total:</td>
+                <td id="totalAmount">0</td>
+                <td></td>
+                <td></td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <script>
+        const addBtn = document.getElementById('addBtn');
+        const categoryInput = document.getElementById('category');
+        const amountInput = document.getElementById('amount');
+        const dateInput = document.getElementById('date');
+        const tableBody = document.querySelector('#expenseTable tbody');
+        const totalAmountTd = document.getElementById('totalAmount');
+
+        let total = 0;
+
+        addBtn.addEventListener('click', () => {
+            const category = categoryInput.value;
+            const amount = parseFloat(amountInput.value);
+            const date = dateInput.value;
+
+            if(!category || !amount || !date) {
+                alert("Please fill in all fields");
+                return;
+            }
+
+            total += amount;
+
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${category}</td>
+                <td>${amount.toFixed(2)}</td>
+                <td>${date}</td>
+                <td><button class="delete-btn">Delete</button></td>
+            `;
+
+            tr.querySelector('.delete-btn').addEventListener('click', () => {
+                total -= amount;
+                totalAmountTd.textContent = total.toFixed(2);
+                tr.remove();
+            });
+
+            tableBody.appendChild(tr);
+            totalAmountTd.textContent = total.toFixed(2);
+
+            // Reset inputs
+            amountInput.value = '';
+            dateInput.value = '';
+        });
+    </script>
+</body>
+</html>
